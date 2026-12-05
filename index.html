@@ -159,7 +159,7 @@ async function loadOnlineAds(){
   if(!response.ok)throw new Error("GitHub folder request failed: "+response.status);
   const files=await response.json();
   const imageFiles=Array.isArray(files)?files
-   .filter(file=>file.type==="file"&&file.download_url&&/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name))
+   .filter(file=>file.type==="file"&&file.download_url&&/\.(png|jpe?g|webp|gif|avif|svg)$/i.test(file.name))
    .sort((a,b)=>a.name.localeCompare(b.name)):[];
   const seen=new Set(adLibrary);
   for(const file of imageFiles){
